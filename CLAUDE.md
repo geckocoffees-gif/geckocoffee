@@ -19,8 +19,8 @@ Online shop for Gecko Coffee, a specialty coffee micro-roastery in Ciudad del Es
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home. Keeps the Google Search Console meta tag: do not remove it. |
-| `cafes.html` | Catalogue. Two sections, each a `.catalogue-label-row` above a `<section class="catalogue">`: **Micro-lotes** first, then **Nano-lotes**. |
+| `index.html` | Home (redesigned Dec 2026): hero with flower photo, benefits bar, 3 featured coffees (Esencia, Tropical, Imperial; no prices), origin and traceability, how to order, about (roasting), contact form. Keeps the Google Search Console meta tag: do not remove it. Styles are the `.rh-*` classes at the end of `style.css`; motion is CSS only and respects reduced-motion. |
+| `cafes.html` | Catalogue. Filter chips (Todos / Micro-lotes / Nano-lotes), two `.catalogue-block` sections (**Micro-lotes** first, then **Nano-lotes**) of `.pc` cards, and a help block at the bottom. Card images are the `*-front.png` label images (Tropical uses `tropical-cuadrado.png`). |
 | `producto-*.html` | One page per coffee (see below). |
 | `cart.html` | Cart and order form. |
 | `guia-del-cafe.html` | Coffee guide: Molienda, Agua, Preparación, Reposo, Conservación. |
@@ -45,7 +45,7 @@ German pages live in `de/` (same file names: `de/index.html`, `de/cafes.html`, `
 
 ## Orders
 
-There is no payment gateway. `submitOrder()` posts the cart to FormSubmit, which emails geckocoffees@gmail.com; Patrick follows up on WhatsApp (+595 981 197 868). The cart lives in `localStorage` under `geckoOrder`. `addToOrder(product, grind, size, unitPrice, quantity)` is what product pages call.
+There is no payment gateway yet (card payment with Bancard vPOS is planned: Patrick needs to apply for it first). `submitOrder()` posts the cart to FormSubmit, which emails geckocoffees@gmail.com; Patrick follows up on WhatsApp (+595 981 197 868). The cart lives in `localStorage` under `geckoOrder`. `addToOrder(product, grind, size, unitPrice, quantity)` is what product pages call.
 
 ## Product pages
 
@@ -54,8 +54,9 @@ Adding or changing a coffee: follow the `gecko-nuevo-cafe` skill. The essentials
 - Template: copy `producto-tropical.html`.
 - The carousel's thumbnails call `showProductImage(0)`, `(1)`, `(2)` … contiguous from 0, in the same order as the `productImages` array. Skipping a number breaks it.
 - Image filenames must match the repo exactly, including spaces and case (`java -01.png` has a space).
-- A price lives in five places, which must agree: the size button's `data-price`, `#selected-price`, `let selectedSizePrice` and `let selectedSize` in the page script, and the card on `cafes.html`. The card shows the smallest size.
-- Sizes are 250 g and 1 kg (Tropical: 250 g only). "Molido" stays shown but disabled.
+- A price lives in five places, which must agree: the size button's `data-price`, `#selected-price`, `let selectedSizePrice` and `let selectedSize` in the page script, and the card on `cafes.html` (`data-price250` and `data-price1k` on the `<article class="coffee-card pc">`, plus the two numbers in the card's size menu and the first price shown, both written by `script.js` on load but kept in the HTML for no-JS). The card shows 250 g first and a small arrow opens a menu with 250 g and 1 kg.
+- Sizes are 250 g and 1 kg (Tropical: 250 g only).
+- Presentation: "En granos" is preselected. "Molido" (German "Gemahlen") reveals a "Molido para" row: Espresso, Moka, Filtro, Prensa francesa. The price is the same as whole beans. The cart stores it as `Molido · <method>` (always Spanish); `grindName()` in `script.js` translates it for German pages and the order email. Adding to the cart is blocked until a method is chosen. Copy the grind block (HTML + `selectGrind`, `selectMethod`, `currentGrind`, `updateSelectionMessage`) from an existing product page.
 
 Current full prices (250 g / 1 kg, Gs):
 

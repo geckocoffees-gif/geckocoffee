@@ -33,211 +33,237 @@
 </nav>
 </header>
 
-<main class="light-page">
-<section class="catalogue-intro">
-  <h1>Encontrá tu café</h1>
-  <p>Cafés de especialidad seleccionados por su origen, frescura y expresión en taza.</p>
+<main class="light-page catalogue-page">
+<section class="catalogue-intro-row">
+  <div>
+    <p class="rh-eyebrow">Tienda · 7 cafés</p>
+    <h1>Encontrá tu café</h1>
+    <p class="catalogue-lead">Cafés de especialidad de Brasil, en granos o molidos, tostados cada semana.</p>
+  </div>
+  <div class="catalogue-filters" role="group" aria-label="Filtrar cafés">
+    <button type="button" data-filter="all" aria-pressed="true">Todos</button><button type="button" data-filter="micro" aria-pressed="false">Micro-lotes</button><button type="button" data-filter="nano" aria-pressed="false">Nano-lotes</button>
+  </div>
 </section>
 
-<div class="catalogue-label-row">
-  <span class="catalogue-label">Micro-lotes</span>
-  <span class="catalogue-rule"></span>
+<section class="catalogue-block" data-group="micro">
+<div class="catalogue-title-row">
+  <h2>Micro-lotes</h2>
+  <p>Lotes pequeños de una sola finca, de 85 a 92 puntos SCA.</p>
 </div>
-
-<section class="catalogue" style="padding-bottom:100px;">
 <div class="coffee-grid">
 
 <!-- ENCANTO -->
-<article class="coffee-card">
-<a href="producto-encanto.html" class="coffee-image-link">
-<div class="coffee-image">
-<img
-src="encanto-front.png"
-alt="Café Encanto — Acauã Honey"
->
-</div>
-</a>
-<div class="coffee-info">
-<p class="coffee-type">
-ACAUÃ · HONEY · BRASIL
-</p>
-<h2>Encanto</h2>
-<p class="tasting-notes">
-Miel · Cacao · Frutas Rojas
-</p>
-<div class="coffee-purchase-row">
-<span class="coffee-price">60.000 Gs</span>
-<a href="producto-encanto.html" class="coffee-buy-button">Comprar</a>
-</div>
-</div>
-</article>  
-
+<article class="coffee-card pc" data-price250="60000" data-price1k="220000">
+  <a href="producto-encanto.html" class="pc-link">
+    <div class="coffee-image">
+      <img src="encanto-front.png" alt="Café Encanto — Acauã Honey" loading="lazy">
+      <span class="pc-sca">85.88 SCA</span>
+      
+    </div>
+    <div class="pc-body">
+      <p class="coffee-type">ACAUÃ · HONEY · BRASIL</p>
+      <h2>Encanto</h2>
+      <p class="tasting-notes">Miel · Cacao · Frutas Rojas</p>
+    </div>
+  </a>
+  <div class="pc-foot">
+    <div class="pc-size">
+      <button type="button" class="pc-size-toggle" aria-expanded="false" aria-label="Elegir tamaño">
+        <strong class="coffee-price">60.000 Gs</strong><span class="pc-size-label">250 g</span>
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7d5411" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <div class="pc-size-menu" hidden>
+        <button type="button" class="pc-size-option" data-size="250"><span>250 g</span><span class="pc-size-price">60.000 Gs</span></button>
+        <button type="button" class="pc-size-option" data-size="1k"><span>1 kg</span><span class="pc-size-price">220.000 Gs</span></button>
+      </div>
+    </div>
+    <a href="producto-encanto.html" class="coffee-buy-button">Ver café</a>
+  </div>
+</article>
 <!-- IMPERIAL -->
-<article class="coffee-card">
-<a href="producto-imperial.html" class="coffee-image-link">
-<div class="coffee-image">
-<img
-src="imperial-front.png"
-alt="Café Imperial — Geisha Natural"
->
-</div>
-</a>
-<div class="coffee-info">
-<p class="coffee-type">
-GEISHA · NATURAL · BRASIL
-</p>
-<h2>Imperial</h2>
-<p class="tasting-notes">
-Jazmín · Frutas tropicales · Miel
-</p>
-<div class="coffee-purchase-row">
-<span class="coffee-price">70.000 Gs</span>
-<a href="producto-imperial.html" class="coffee-buy-button">Comprar</a>
-</div>
-</div>
+<article class="coffee-card pc" data-price250="70000" data-price1k="260000">
+  <a href="producto-imperial.html" class="pc-link">
+    <div class="coffee-image">
+      <img src="imperial-front.png" alt="Café Imperial — Geisha Natural" loading="lazy">
+      <span class="pc-sca">92.25 SCA</span>
+      
+    </div>
+    <div class="pc-body">
+      <p class="coffee-type">GEISHA · NATURAL · BRASIL</p>
+      <h2>Imperial</h2>
+      <p class="tasting-notes">Jazmín · Frutas tropicales · Miel</p>
+    </div>
+  </a>
+  <div class="pc-foot">
+    <div class="pc-size">
+      <button type="button" class="pc-size-toggle" aria-expanded="false" aria-label="Elegir tamaño">
+        <strong class="coffee-price">70.000 Gs</strong><span class="pc-size-label">250 g</span>
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7d5411" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <div class="pc-size-menu" hidden>
+        <button type="button" class="pc-size-option" data-size="250"><span>250 g</span><span class="pc-size-price">70.000 Gs</span></button>
+        <button type="button" class="pc-size-option" data-size="1k"><span>1 kg</span><span class="pc-size-price">260.000 Gs</span></button>
+      </div>
+    </div>
+    <a href="producto-imperial.html" class="coffee-buy-button">Ver café</a>
+  </div>
 </article>
-
-<!-- PARAÍSO -->
-<article class="coffee-card">
-<a href="producto-paraiso.html" class="coffee-image-link">
-<div class="coffee-image">
-<img
-src="paraiso-front.png"
-alt="Café Paraíso — Honey"
->
-</div>
-</a>
-<div class="coffee-info">
-<p class="coffee-type">
-PARAÍSO · HONEY · BRASIL
-</p>
-<h2>Paraíso</h2>
-<p class="tasting-notes">
-Almendras · Limón · Floral
-</p>
-<div class="coffee-purchase-row">
-<span class="coffee-price">60.000 Gs</span>
-<a href="producto-paraiso.html" class="coffee-buy-button">Comprar</a>
-</div>
-</div>
+<!-- PARAISO -->
+<article class="coffee-card pc" data-price250="60000" data-price1k="220000">
+  <a href="producto-paraiso.html" class="pc-link">
+    <div class="coffee-image">
+      <img src="paraiso-front.png" alt="Café Paraíso — Honey" loading="lazy">
+      <span class="pc-sca">90.13 SCA</span>
+      
+    </div>
+    <div class="pc-body">
+      <p class="coffee-type">PARAÍSO · HONEY · BRASIL</p>
+      <h2>Paraíso</h2>
+      <p class="tasting-notes">Almendras · Limón · Floral</p>
+    </div>
+  </a>
+  <div class="pc-foot">
+    <div class="pc-size">
+      <button type="button" class="pc-size-toggle" aria-expanded="false" aria-label="Elegir tamaño">
+        <strong class="coffee-price">60.000 Gs</strong><span class="pc-size-label">250 g</span>
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7d5411" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <div class="pc-size-menu" hidden>
+        <button type="button" class="pc-size-option" data-size="250"><span>250 g</span><span class="pc-size-price">60.000 Gs</span></button>
+        <button type="button" class="pc-size-option" data-size="1k"><span>1 kg</span><span class="pc-size-price">220.000 Gs</span></button>
+      </div>
+    </div>
+    <a href="producto-paraiso.html" class="coffee-buy-button">Ver café</a>
+  </div>
 </article>
-
-  
-
-  <!-- DORADO -->
-<article class="coffee-card">
-<a href="producto-dorado.html" class="coffee-image-link">
-<div class="coffee-image">
-<img
-src="dorado-front.png"
-alt="Café Dorado — Catucaí Lavado"
->
-</div>
-</a>
-<div class="coffee-info">
-<p class="coffee-type">
-CATUCAÍ · LAVADO · BRASIL
-</p>
-<h2>Dorado</h2>
-<p class="tasting-notes">
-Panela · Frutas cítricas · Vinoso
-</p>
-<div class="coffee-purchase-row">
-<span class="coffee-price">50.000 Gs</span>
-<a href="producto-dorado.html" class="coffee-buy-button">Comprar</a>
-</div>
-</div>
+<!-- DORADO -->
+<article class="coffee-card pc" data-price250="50000" data-price1k="180000">
+  <a href="producto-dorado.html" class="pc-link">
+    <div class="coffee-image">
+      <img src="dorado-front.png" alt="Café Dorado — Catucaí Lavado" loading="lazy">
+      <span class="pc-sca">86.7 SCA</span>
+      
+    </div>
+    <div class="pc-body">
+      <p class="coffee-type">CATUCAÍ · LAVADO · BRASIL</p>
+      <h2>Dorado</h2>
+      <p class="tasting-notes">Panela · Frutas cítricas · Vinoso</p>
+    </div>
+  </a>
+  <div class="pc-foot">
+    <div class="pc-size">
+      <button type="button" class="pc-size-toggle" aria-expanded="false" aria-label="Elegir tamaño">
+        <strong class="coffee-price">50.000 Gs</strong><span class="pc-size-label">250 g</span>
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7d5411" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <div class="pc-size-menu" hidden>
+        <button type="button" class="pc-size-option" data-size="250"><span>250 g</span><span class="pc-size-price">50.000 Gs</span></button>
+        <button type="button" class="pc-size-option" data-size="1k"><span>1 kg</span><span class="pc-size-price">180.000 Gs</span></button>
+      </div>
+    </div>
+    <a href="producto-dorado.html" class="coffee-buy-button">Ver café</a>
+  </div>
 </article>
-
 <!-- REGIO -->
-<article class="coffee-card">
-<a href="producto-regio.html" class="coffee-image-link">
-<div class="coffee-image">
-<img
-src="regio-front.png"
-alt="Café Regio — Java Honey"
->
-</div>
-</a>
-<div class="coffee-info">
-<p class="coffee-type">
-JAVA · HONEY · BRASIL
-</p>
-<h2>Regio</h2>
-<p class="tasting-notes">
-Floral · Pitanga · Panela
-</p>
-<div class="coffee-purchase-row">
-<span class="coffee-price">75.000 Gs</span>
-<a href="producto-regio.html" class="coffee-buy-button">Comprar</a>
-</div>
-</div>
-</article>  
+<article class="coffee-card pc" data-price250="75000" data-price1k="280000">
+  <a href="producto-regio.html" class="pc-link">
+    <div class="coffee-image">
+      <img src="regio-front.png" alt="Café Regio — Java Honey" loading="lazy">
+      <span class="pc-sca">87.5 SCA</span>
+      
+    </div>
+    <div class="pc-body">
+      <p class="coffee-type">JAVA · HONEY · BRASIL</p>
+      <h2>Regio</h2>
+      <p class="tasting-notes">Floral · Pitanga · Panela</p>
+    </div>
+  </a>
+  <div class="pc-foot">
+    <div class="pc-size">
+      <button type="button" class="pc-size-toggle" aria-expanded="false" aria-label="Elegir tamaño">
+        <strong class="coffee-price">75.000 Gs</strong><span class="pc-size-label">250 g</span>
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7d5411" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <div class="pc-size-menu" hidden>
+        <button type="button" class="pc-size-option" data-size="250"><span>250 g</span><span class="pc-size-price">75.000 Gs</span></button>
+        <button type="button" class="pc-size-option" data-size="1k"><span>1 kg</span><span class="pc-size-price">280.000 Gs</span></button>
+      </div>
+    </div>
+    <a href="producto-regio.html" class="coffee-buy-button">Ver café</a>
+  </div>
+</article>
 
-  
-  
 </div>
 </section>
 
-<div class="catalogue-label-row">
-  <span class="catalogue-label">Nano-lotes</span>
-  <span class="catalogue-rule"></span>
+<section class="catalogue-block" data-group="nano">
+<div class="catalogue-title-row">
+  <h2>Nano-lotes</h2>
+  <p>Edición limitada: cantidades muy pequeñas, hasta agotar stock.</p>
 </div>
-
-<section class="catalogue" style="padding-top:20px;">
 <div class="coffee-grid">
 
 <!-- ESENCIA -->
-<article class="coffee-card">
-<a href="producto-esencia.html" class="coffee-image-link">
-<div class="coffee-image">
-<img
-src="esencia-front.png"
-alt="Café Esencia — Geisha Honey"
->
-</div>
-</a>
-<div class="coffee-info">
-<p class="coffee-type">
-GEISHA · HONEY · BRASIL
-</p>
-<h2>Esencia</h2>
-<p class="tasting-notes">
-Durazno · Pomelo · Jazmín
-</p>
-<div class="coffee-purchase-row">
-<span class="coffee-price">90.000 Gs</span>
-<a href="producto-esencia.html" class="coffee-buy-button">Comprar</a>
-</div>
-</div>
+<article class="coffee-card pc" data-price250="90000" data-price1k="340000">
+  <a href="producto-esencia.html" class="pc-link">
+    <div class="coffee-image">
+      <img src="esencia-front.png" alt="Café Esencia — Geisha Honey" loading="lazy">
+      <span class="pc-sca">88.25 SCA</span>
+      <span class="pc-tag">Edición limitada</span>
+    </div>
+    <div class="pc-body">
+      <p class="coffee-type">GEISHA · HONEY · BRASIL</p>
+      <h2>Esencia</h2>
+      <p class="tasting-notes">Durazno · Pomelo · Jazmín</p>
+    </div>
+  </a>
+  <div class="pc-foot">
+    <div class="pc-size">
+      <button type="button" class="pc-size-toggle" aria-expanded="false" aria-label="Elegir tamaño">
+        <strong class="coffee-price">90.000 Gs</strong><span class="pc-size-label">250 g</span>
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7d5411" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <div class="pc-size-menu" hidden>
+        <button type="button" class="pc-size-option" data-size="250"><span>250 g</span><span class="pc-size-price">90.000 Gs</span></button>
+        <button type="button" class="pc-size-option" data-size="1k"><span>1 kg</span><span class="pc-size-price">340.000 Gs</span></button>
+      </div>
+    </div>
+    <a href="producto-esencia.html" class="coffee-buy-button">Ver café</a>
+  </div>
 </article>
-
 <!-- TROPICAL -->
-<article class="coffee-card">
-<a href="producto-tropical.html" class="coffee-image-link">
-<div class="coffee-image">
-<img
-src="tropical-front.png"
-alt="Café Tropical — Maragogipe Natural"
->
-</div>
-</a>
-<div class="coffee-info">
-<p class="coffee-type">
-MARAGOGIPE · NATURAL · BRASIL
-</p>
-<h2>Tropical</h2>
-<p class="tasting-notes">
-Maracuyá · Frutado · Miel
-</p>
-<div class="coffee-purchase-row">
-<span class="coffee-price">120.000 Gs</span>
-<a href="producto-tropical.html" class="coffee-buy-button">Comprar</a>
-</div>
-</div>
+<article class="coffee-card pc" data-price250="120000" data-price1k="120000">
+  <a href="producto-tropical.html" class="pc-link">
+    <div class="coffee-image">
+      <img src="tropical-cuadrado.png" alt="Café Tropical — Maragogipe Natural" loading="lazy">
+      <span class="pc-sca">92.25 SCA</span>
+      <span class="pc-tag">2.º Terra Brazil</span>
+    </div>
+    <div class="pc-body">
+      <p class="coffee-type">MARAGOGIPE · NATURAL · BRASIL</p>
+      <h2>Tropical</h2>
+      <p class="tasting-notes">Maracuyá · Frutado · Miel</p>
+    </div>
+  </a>
+  <div class="pc-foot">
+    <div class="pc-size-fixed"><strong class="coffee-price">120.000 Gs</strong><span class="pc-size-label">250 g</span></div>
+    <a href="producto-tropical.html" class="coffee-buy-button">Ver café</a>
+  </div>
 </article>
 
 </div>
+</section>
+
+<section class="catalogue-help">
+  <div class="catalogue-help-text">
+    <p class="rh-eyebrow">Ayuda para elegir</p>
+    <h2>¿Primera vez con café de especialidad?</h2>
+    <p>Cada café tiene su carácter. Contanos qué te gusta y te ayudamos a encontrar el tuyo.</p>
+  </div>
+  <div class="catalogue-help-actions">
+    <a href="guia-del-cafe.html" class="rh-btn rh-btn-outline">Guía del café</a>
+    <a href="https://wa.me/595981197868" target="_blank" rel="noopener" class="rh-btn rh-btn-gold">Pedí una recomendación</a>
+  </div>
 </section>
 </main>
 

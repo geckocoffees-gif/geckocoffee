@@ -106,8 +106,23 @@ const GRIND_NAMES = {
   "Ganze Bohnen": { es: "En granos", de: "Ganze Bohnen" }
 };
 
+// Ground coffee is stored as "Molido · <method>" (Spanish), whichever language the page is in
+const GRIND_METHOD_NAMES = {
+  "Espresso": { es: "Espresso", de: "Espresso" },
+  "Moka": { es: "Moka", de: "Mokkakanne" },
+  "Filtro": { es: "Filtro", de: "Filter" },
+  "Prensa francesa": { es: "Prensa francesa", de: "French Press" }
+};
+
 function grindName(grind, lang) {
-  return GRIND_NAMES[grind] ? GRIND_NAMES[grind][lang] : grind;
+  if (GRIND_NAMES[grind]) return GRIND_NAMES[grind][lang];
+  if (grind === "Molido") return lang === "de" ? "Gemahlen" : "Molido";
+  if (grind.indexOf("Molido · ") === 0) {
+    const method = grind.slice("Molido · ".length);
+    const name = GRIND_METHOD_NAMES[method] ? GRIND_METHOD_NAMES[method][lang] : method;
+    return (lang === "de" ? "Gemahlen" : "Molido") + " · " + name;
+  }
+  return grind;
 }
 
 function languageSwitchHtml() {
@@ -186,6 +201,17 @@ function applySale() {
   document.querySelectorAll(".coffee-card").forEach(function (card) {
     const priceEl = card.querySelector(".coffee-price");
     if (!priceEl || priceEl.dataset.saleApplied) return;
+    if (card.dataset.price250) {
+      // New-style cards (size menu): the price itself is drawn by renderCardPrice()
+      const cardImage = card.querySelector(".coffee-image");
+      if (cardImage && !cardImage.querySelector(".sale-badge")) {
+        const cardBadge = document.createElement("span");
+        cardBadge.className = "sale-badge";
+        cardBadge.textContent = "−" + SALE.percent + "%";
+        cardImage.appendChild(cardBadge);
+      }
+      return;
+    }
     const fullPrice = Number(priceEl.textContent.replace(/\D/g, ""));
     if (!fullPrice) return;
     priceEl.dataset.saleApplied = "1";
@@ -228,6 +254,78 @@ function applySale() {
   // Re-select the active size so the page's price variables take the sale price
   const active = document.querySelector(".selection-option.active[data-price]") || sizeButtons[0];
   window.selectSize(active);
+}
+
+/* =========================
+   CATALOGUE CARDS: 250 g / 1 kg price menu
+   A card has data-price250 and data-price1k (full prices, no sale); the small
+   arrow next to the price opens a menu to switch size. Sale-aware.
+========================= */
+
+function renderCardPrice(card) {
+  const size = card.dataset.size === "1k" ? "1k" : "250";
+  const full = Number(size === "1k" ? card.dataset.price1k : card.dataset.price250);
+  const priceEl = card.querySelector(".coffee-price");
+  if (priceEl) priceEl.innerHTML = isSaleActive() ? priceHtml(full) : formatGs(full);
+  const label = card.querySelector(".pc-size-label");
+  if (label) label.textContent = size === "1k" ? "1 kg" : "250 g";
+  card.querySelectorAll(".pc-size-option").forEach(function (option) {
+    const optionSize = option.dataset.size === "1k" ? "1k" : "250";
+    const optionFull = Number(optionSize === "1k" ? card.dataset.price1k : card.dataset.price250);
+    option.querySelector(".pc-size-price").textContent = formatGs(isSaleActive() ? salePrice(optionFull) : optionFull);
+    option.setAttribute("aria-selected", optionSize === size ? "true" : "false");
+  });
+}
+
+function closeCardMenus() {
+  document.querySelectorAll(".pc-size-menu").forEach(function (menu) { menu.hidden = true; });
+  document.querySelectorAll(".pc-size-toggle").forEach(function (toggle) { toggle.setAttribute("aria-expanded", "false"); });
+}
+
+function initCardSizes() {
+  const cards = document.querySelectorAll(".coffee-card[data-price250]");
+  if (!cards.length) return;
+  cards.forEach(function (card) {
+    card.dataset.size = "250";
+    renderCardPrice(card);
+    const toggle = card.querySelector(".pc-size-toggle");
+    const menu = card.querySelector(".pc-size-menu");
+    if (!toggle || !menu) return;
+    toggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      const willOpen = menu.hidden;
+      closeCardMenus();
+      menu.hidden = !willOpen;
+      toggle.setAttribute("aria-expanded", String(willOpen));
+    });
+    menu.querySelectorAll(".pc-size-option").forEach(function (option) {
+      option.addEventListener("click", function (event) {
+        event.stopPropagation();
+        card.dataset.size = option.dataset.size;
+        renderCardPrice(card);
+        closeCardMenus();
+      });
+    });
+  });
+  document.addEventListener("click", closeCardMenus);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeCardMenus();
+  });
+}
+
+/* Catalogue filter (Todos / Micro-lotes / Nano-lotes) */
+function initCatalogueFilter() {
+  const buttons = document.querySelectorAll(".catalogue-filters button[data-filter]");
+  if (!buttons.length) return;
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const filter = button.dataset.filter;
+      buttons.forEach(function (other) { other.setAttribute("aria-pressed", String(other === button)); });
+      document.querySelectorAll(".catalogue-block[data-group]").forEach(function (block) {
+        block.hidden = filter !== "all" && block.dataset.group !== filter;
+      });
+    });
+  });
 }
 
 function injectSaleBar() {
@@ -654,6 +752,8 @@ function injectFavicon() {
 
 injectFavicon();
 injectSaleBar();
+initCardSizes();
+initCatalogueFilter();
 applySale();
 injectWhatsappFloat();
 injectSideMenu();

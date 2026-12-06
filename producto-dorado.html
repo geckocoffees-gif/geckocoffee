@@ -106,9 +106,18 @@
           <button type="button" class="selection-option active" data-grind="En granos" onclick="selectGrind(this)">
             En granos
           </button>
-          <button type="button" class="selection-option disabled" disabled>
+          <button type="button" class="selection-option" data-grind="Molido" onclick="selectGrind(this)">
             Molido
           </button>
+        </div>
+        <div class="grind-methods" id="grind-methods" data-prompt="Elegí para qué método querés el café molido." hidden>
+          <p class="purchase-label">Molido para</p>
+          <div class="selection-row">
+            <button type="button" class="selection-option" data-method="Espresso" onclick="selectMethod(this)">Espresso</button>
+            <button type="button" class="selection-option" data-method="Moka" onclick="selectMethod(this)">Moka</button>
+            <button type="button" class="selection-option" data-method="Filtro" onclick="selectMethod(this)">Filtro</button>
+            <button type="button" class="selection-option" data-method="Prensa francesa" onclick="selectMethod(this)">Prensa francesa</button>
+          </div>
         </div>
       </div>
 
@@ -193,15 +202,31 @@
     document.querySelector(".image-nav-next").style.display = currentImageIndex === productImages.length - 1 ? "none" : "flex";
   }
 
+  let selectedMethod = "";
+
   function selectGrind(button) {
-    document.querySelectorAll(".purchase-group:nth-of-type(1) .selection-option").forEach(option => {
-      if (!option.classList.contains("disabled")) {
-        option.classList.remove("active");
-      }
+    document.querySelectorAll("[data-grind]").forEach(function (option) {
+      option.classList.remove("active");
     });
     button.classList.add("active");
     selectedGrind = button.dataset.grind;
+    document.getElementById("grind-methods").hidden = selectedGrind !== "Molido";
     updateSelectionMessage();
+  }
+
+  function selectMethod(button) {
+    document.querySelectorAll("[data-method]").forEach(function (option) {
+      option.classList.remove("active");
+    });
+    button.classList.add("active");
+    selectedMethod = button.dataset.method;
+    updateSelectionMessage();
+  }
+
+  // "En granos", or "Molido · Espresso" (always stored in Spanish). Empty if ground but no method chosen yet.
+  function currentGrind() {
+    if (selectedGrind !== "Molido") return selectedGrind;
+    return selectedMethod ? "Molido · " + selectedMethod : "";
   }
 
   function selectSize(button) {
@@ -222,12 +247,23 @@
   }
 
   function updateSelectionMessage() {
-    document.getElementById("selection-message").textContent =
-      selectedSize + " · " + selectedGrind;
+    const grindLabel = document.querySelector("[data-grind].active").textContent.trim();
+    const methodButton = document.querySelector("[data-method].active");
+    let text = selectedSize + " · " + grindLabel;
+    if (selectedGrind === "Molido") {
+      text += methodButton ? " · " + methodButton.textContent.trim() : " — " + document.getElementById("grind-methods").dataset.prompt;
+    }
+    document.getElementById("selection-message").textContent = text;
   }
 
   function addSelectedToOrder() {
-    addToOrder("Dorado", selectedGrind, selectedSize, selectedSizePrice, quantity);
+    const grind = currentGrind();
+    if (!grind) {
+      updateSelectionMessage();
+      document.getElementById("grind-methods").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    addToOrder("Dorado", grind, selectedSize, selectedSizePrice, quantity);
   }
 </script>
 

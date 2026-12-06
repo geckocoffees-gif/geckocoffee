@@ -77,48 +77,151 @@
   </header>
 
 
+  <main class="rh-page">
+
   <!-- HERO -->
 
-  <section class="hero-v2" id="inicio">
-    <img src="hero.jpg" alt="Cerezas de café en la planta" class="hero-v2-image">
-    <div class="hero-v2-overlay"></div>
-    <div class="hero-v2-content">
-      <div class="hero-v2-kicker">
-        <span class="hero-v2-line"></span>
-        Micro-tostadura · Café de especialidad
-        <span class="hero-v2-line"></span>
+  <section class="rh-hero" id="inicio">
+    <img src="hero-flor.jpg" alt="Flores de café en la planta" class="rh-hero-image rh-zoom">
+    <div class="rh-hero-overlay"></div>
+    <div class="rh-hero-content">
+      <div class="rh-kicker rh-up">Micro-tostaduría · Paraguay</div>
+      <h1 class="rh-up rh-d1">Café de<br><em>especialidad</em></h1>
+      <p class="rh-hero-text rh-up rh-d2">Micro-lotes de Brasil de calidad superior, seleccionados para descubrir la belleza del café en cada taza.</p>
+      <div class="rh-actions rh-up rh-d3">
+        <a href="cafes.html" class="rh-btn rh-btn-light">Ver los cafés</a>
+        <a href="#origen" class="rh-btn rh-btn-ghost">Nuestro origen</a>
       </div>
-      <h1>Descubrí la belleza del café</h1>
-      <a href="cafes.html" class="hero-v2-button">Nuestros cafés</a>
+    </div>
+    <div class="rh-scroll-cue rh-up rh-d4" aria-hidden="true"><span></span></div>
+  </section>
+
+
+  <!-- BENEFITS -->
+
+  <section class="rh-bar">
+    <div class="rh-bar-grid">
+      <div class="rh-bar-item">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b68235" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-5"></path><path d="M6 14a6 6 0 0 0 12 0"></path></svg>
+        <div><strong>Recién tostado</strong><span>Tostamos cada semana para que llegue fresco.</span></div>
+      </div>
+      <div class="rh-bar-item">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b68235" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"></path></svg>
+        <div><strong>85+ puntos SCA</strong><span>Café de especialidad de calidad superior.</span></div>
+      </div>
+      <div class="rh-bar-item">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b68235" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7z"></path><circle cx="7" cy="17.5" r="1.6"></circle><circle cx="17" cy="17.5" r="1.6"></circle></svg>
+        <div><strong>Envío gratis en CDE</strong><span>Al interior en 1 a 3 días hábiles.</span></div>
+      </div>
+      <div class="rh-bar-item">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b68235" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg>
+        <div><strong>Atención directa</strong><span>Confirmamos tu pedido por WhatsApp.</span></div>
+      </div>
     </div>
   </section>
 
 
-  <!-- VALUES -->
+  <!-- FEATURED COFFEES -->
 
-  <section class="values-section">
-    <div class="values-heading">
-      <span class="values-label">Nuestros valores</span>
-      <span class="values-rule"></span>
+  <section class="rh-featured">
+    <div class="rh-head">
+      <div>
+        <p class="rh-eyebrow">Destacados</p>
+        <h2 class="rh-title rh-reveal">Nuestros mejores cafés</h2>
+      </div>
+      <a href="cafes.html" class="rh-link">Ver los 7 cafés</a>
     </div>
+    <div class="rh-featured-grid">
+      <article class="coffee-card pc rh-reveal">
+        <a href="producto-esencia.html" class="pc-link">
+          <div class="coffee-image">
+            <img src="esencia-front.png" alt="Café Esencia — Geisha Honey" loading="lazy">
+            <span class="pc-sca">88.25 SCA</span>
+          </div>
+          <div class="pc-body">
+            <p class="coffee-type">GEISHA · HONEY · BRASIL</p>
+            <h3>Esencia</h3>
+            <p class="tasting-notes">Durazno · Pomelo · Jazmín</p>
+      <p class="pc-award">Nano-lote · Edición limitada</p>
+          </div>
+        </a>
+      </article>
+      <article class="coffee-card pc rh-reveal">
+        <a href="producto-tropical.html" class="pc-link">
+          <div class="coffee-image">
+            <img src="tropical-cuadrado.png" alt="Café Tropical — Maragogipe Natural" loading="lazy">
+            <span class="pc-sca">92.25 SCA</span>
+          </div>
+          <div class="pc-body">
+            <p class="coffee-type">MARAGOGIPE · NATURAL · BRASIL</p>
+            <h3>Tropical</h3>
+            <p class="tasting-notes">Maracuyá · Frutado · Miel</p>
+      <p class="pc-award">2.º lugar en Terra Brazil</p>
+          </div>
+        </a>
+      </article>
+      <article class="coffee-card pc rh-reveal">
+        <a href="producto-imperial.html" class="pc-link">
+          <div class="coffee-image">
+            <img src="imperial-front.png" alt="Café Imperial — Geisha Natural" loading="lazy">
+            <span class="pc-sca">92.25 SCA</span>
+          </div>
+          <div class="pc-body">
+            <p class="coffee-type">GEISHA · NATURAL · BRASIL</p>
+            <h3>Imperial</h3>
+            <p class="tasting-notes">Jazmín · Frutas tropicales · Miel</p>
+          </div>
+        </a>
+      </article>
+    </div>
+  </section>
 
-    <div class="values-grid">
-      <div class="value-item">
-        <div class="value-number">01</div>
-        <h3>Frescura</h3>
-        <p>Tostamos según los pedidos para que llegue fresco y conserve toda su expresión.</p>
+
+  <!-- ORIGIN -->
+
+  <section class="rh-origin" id="origen">
+    <div class="rh-origin-image">
+      <img src="origen-valle.jpg" alt="Valle de cafetales entre montañas y niebla en Minas Gerais, Brasil" class="rh-parallax" loading="lazy">
+    </div>
+    <div class="rh-origin-body">
+      <p class="rh-eyebrow">Origen y trazabilidad</p>
+      <h2 class="rh-title">Origen trazable de cada grano</h2>
+      <p class="rh-origin-text">Comercio directo con productores de Brasil, para conocer cada café desde la planta hasta tu taza.</p>
+      <div class="rh-facts">
+        <div><strong>1.050–1.400 m</strong><span>Altitud de las fincas</span></div>
+        <div><strong>85–92</strong><span>Puntos SCA</span></div>
+        <div><strong>Cosecha 2026</strong><span>Cafés de la última cosecha</span></div>
+        <div><strong>100 % trazable</strong><span>Finca, productor, variedad y proceso en cada café</span></div>
       </div>
+    </div>
+  </section>
 
-      <div class="value-item">
-        <div class="value-number">02</div>
-        <h3>Origen</h3>
-        <p>Seleccionamos cafés de productores que comparten nuestra búsqueda por calidad y carácter.</p>
+
+  <!-- HOW TO ORDER -->
+
+  <section class="rh-steps-section" id="como">
+    <p class="rh-eyebrow">Cómo pedir</p>
+    <h2 class="rh-title rh-reveal">Café recién tostado, directo a tu casa</h2>
+    <div class="rh-steps">
+      <div class="rh-step rh-reveal">
+        <div class="rh-step-number">01</div>
+        <h3>Elegí tu café</h3>
+        <p>Agregá al carrito el café y el tamaño.</p>
       </div>
-
-      <div class="value-item">
-        <div class="value-number">03</div>
-        <h3>Transparencia</h3>
-        <p>Te contamos todo lo que sabemos sobre cada café: productor, variedad, proceso y cosecha.</p>
+      <div class="rh-step rh-reveal">
+        <div class="rh-step-number">02</div>
+        <h3>Finalizá tu pedido</h3>
+        <p>Te escribimos para confirmar y coordinar la entrega.</p>
+      </div>
+      <div class="rh-step rh-reveal">
+        <div class="rh-step-number">03</div>
+        <h3>Tostamos el fin de semana</h3>
+        <p>Cada pedido se tuesta el viernes o el sábado.</p>
+      </div>
+      <div class="rh-step rh-reveal">
+        <div class="rh-step-number">04</div>
+        <h3>Llega la semana siguiente</h3>
+        <p>Gratis en Ciudad del Este; al interior por transportadora.</p>
       </div>
     </div>
   </section>
@@ -126,18 +229,17 @@
 
   <!-- NOSOTROS -->
 
-  <section class="nosotros-section" id="nosotros">
-    <div class="nosotros-image">
-      <img src="nosotros.jpg" alt="Preparación de café en Chemex">
+  <section class="rh-about" id="nosotros">
+    <div class="rh-about-inner">
+      <img src="nosotros-tueste.jpg" alt="Granos de café recién tostados girando en la bandeja de enfriado del tostador" class="rh-reveal" loading="lazy">
+      <div>
+        <p class="rh-eyebrow">Nosotros</p>
+        <h2 class="rh-title">El tueste revela lo que el origen guarda</h2>
+        <p>Un gran café empieza en la finca, pero es en el tueste donde muestra quién es. Cada lote tiene su propio perfil: buscamos el punto justo en que aparecen su dulzor, su acidez y sus notas, sin taparlas.</p>
+        <p>Por eso tostamos en pequeñas cantidades y con tuestes claros y medios, para que en tu taza se sienta la fruta, la flor y la tierra de donde viene.</p>
+        <a href="guia-del-cafe.html" class="rh-link">Guía del café</a>
+      </div>
     </div>
-    <div class="nosotros-content">
-   <span class="nosotros-label">Nosotros</span>
-   <h2>El café es un momento</h2>
-   <div class="nosotros-rule"></div>
-   <p>Hay algo especial en preparar un buen café. El aroma que aparece poco a poco, el agua que despierta cada nota, la pausa antes del primer sorbo.</p>
-   <p>En Gecko Coffee creemos que cada café merece ese momento: descubrirlo, disfrutarlo y dejar que nos sorprenda.</p>
-  <a href="cafes.html" class="nosotros-button">Ver los cafés</a>
-</div>
   </section>
 
 
@@ -146,8 +248,8 @@
   <section class="contact-v2" id="contacto">
     <div class="contact-v2-info">
       <span class="contact-v2-label">Contacto</span>
-      <h2>¿Querés saber más sobre nuestros cafés?</h2>
-      <p>Escribinos y estaremos encantados de ayudarte a elegir tu próximo café.</p>
+      <h2>¿No sabés cuál elegir?</h2>
+      <p>Contanos cómo preparás tu café y te recomendamos uno.</p>
       <div class="contact-v2-links">
         <a href="mailto:geckocoffees@gmail.com">geckocoffees@gmail.com</a>
         <a href="https://wa.me/595981197868" target="_blank">WhatsApp · 0981 197 868</a>
@@ -168,6 +270,8 @@
       <p id="contact-form-message"></p>
     </form>
   </section>
+
+  </main>
 
 
   <!-- FOOTER -->
