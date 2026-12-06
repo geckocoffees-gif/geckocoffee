@@ -82,7 +82,7 @@ Black Friday 2026: 20% off, 19–30 November (ended).
 
 ## Motion
 
-Home motion is decoration only and respects reduced-motion: CSS hero zoom, fade-up and scroll reveals; `initHomeMotion()` in `script.js` (count-up numbers in the origin facts, gold lines in "Cómo pedir"); `bumpCart()` bounces the cart button when something is added. On phones the 3 featured coffees stay in one row (label and name only).
+Home motion is decoration only and respects reduced-motion: CSS hero zoom, fade-up and scroll reveals; `initHomeMotion()` in `script.js` (gold lines in "Cómo pedir"; the origin section has no motion, Patrick did not like it); `bumpCart()` bounces the cart button when something is added. On phones the 3 featured coffees stay in one row (label and name only).
 
 ## Design
 

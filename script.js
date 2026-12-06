@@ -372,7 +372,7 @@ function injectSaleBar() {
 }
 
 /* =========================
-   HOME MOTION (steps line + count-up numbers)
+   HOME MOTION (steps line)
    Pure decoration: without JS or with reduced motion everything is simply shown.
 ========================= */
 
@@ -386,51 +386,15 @@ function initHomeMotion() {
     step.style.setProperty("--step-delay", (i * 0.28) + "s");
   });
 
-  // Origin facts: numbers count up (years like 2026 stay as they are)
-  const facts = [];
-  document.querySelectorAll(".rh-facts strong").forEach(function (el) {
-    const original = el.textContent;
-    const parts = original.split(/(\d[\d.]*)/);
-    const hasMovable = parts.some(function (p, idx) {
-      if (idx % 2 === 0) return false;
-      const n = parseInt(p.replace(/\./g, ""), 10);
-      return n < 2000 || p.indexOf(".") !== -1;
-    });
-    if (hasMovable) facts.push({ el: el, parts: parts, original: original });
-  });
-
-  function format(token, value) {
-    return token.indexOf(".") !== -1 ? value.toLocaleString("es-PY") : String(value);
-  }
-
-  function countUp(item) {
-    const start = performance.now();
-    const duration = 1400;
-    function frame(now) {
-      const t = Math.max(0, Math.min(1, (now - start) / duration));
-      const eased = 1 - Math.pow(1 - t, 3);
-      item.el.textContent = item.parts.map(function (p, idx) {
-        if (idx % 2 === 0) return p;
-        const target = parseInt(p.replace(/\./g, ""), 10);
-        if (target >= 2000 && p.indexOf(".") === -1) return p;
-        return format(p, Math.round(target * eased));
-      }).join("");
-      if (t < 1) requestAnimationFrame(frame); else item.el.textContent = item.original;
-    }
-    requestAnimationFrame(frame);
-  }
-
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       observer.unobserve(entry.target);
       if (entry.target.classList.contains("rh-step")) entry.target.classList.add("rh-step-in");
-      facts.forEach(function (item) { if (item.el === entry.target) countUp(item); });
     });
   }, { threshold: 0.6 });
 
   steps.forEach(function (step) { observer.observe(step); });
-  facts.forEach(function (item) { observer.observe(item.el); });
 }
 
 function bumpCart() {
