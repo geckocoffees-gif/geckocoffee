@@ -371,6 +371,76 @@ function injectSaleBar() {
   document.body.insertBefore(bar, document.body.firstChild);
 }
 
+/* =========================
+   HOME MOTION (steps line + count-up numbers)
+   Pure decoration: without JS or with reduced motion everything is simply shown.
+========================= */
+
+function initHomeMotion() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+  // "How to order": each step draws its gold line, one after another
+  const steps = document.querySelectorAll(".rh-step");
+  steps.forEach(function (step, i) {
+    step.classList.add("rh-step-pending");
+    step.style.setProperty("--step-delay", (i * 0.28) + "s");
+  });
+
+  // Origin facts: numbers count up (years like 2026 stay as they are)
+  const facts = [];
+  document.querySelectorAll(".rh-facts strong").forEach(function (el) {
+    const original = el.textContent;
+    const parts = original.split(/(\d[\d.]*)/);
+    const hasMovable = parts.some(function (p, idx) {
+      if (idx % 2 === 0) return false;
+      const n = parseInt(p.replace(/\./g, ""), 10);
+      return n < 2000 || p.indexOf(".") !== -1;
+    });
+    if (hasMovable) facts.push({ el: el, parts: parts, original: original });
+  });
+
+  function format(token, value) {
+    return token.indexOf(".") !== -1 ? value.toLocaleString("es-PY") : String(value);
+  }
+
+  function countUp(item) {
+    const start = performance.now();
+    const duration = 1400;
+    function frame(now) {
+      const t = Math.max(0, Math.min(1, (now - start) / duration));
+      const eased = 1 - Math.pow(1 - t, 3);
+      item.el.textContent = item.parts.map(function (p, idx) {
+        if (idx % 2 === 0) return p;
+        const target = parseInt(p.replace(/\./g, ""), 10);
+        if (target >= 2000 && p.indexOf(".") === -1) return p;
+        return format(p, Math.round(target * eased));
+      }).join("");
+      if (t < 1) requestAnimationFrame(frame); else item.el.textContent = item.original;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      if (entry.target.classList.contains("rh-step")) entry.target.classList.add("rh-step-in");
+      facts.forEach(function (item) { if (item.el === entry.target) countUp(item); });
+    });
+  }, { threshold: 0.6 });
+
+  steps.forEach(function (step) { observer.observe(step); });
+  facts.forEach(function (item) { observer.observe(item.el); });
+}
+
+function bumpCart() {
+  const cart = document.querySelector(".cart-link");
+  if (!cart) return;
+  cart.classList.remove("cart-bump");
+  void cart.offsetWidth;
+  cart.classList.add("cart-bump");
+}
+
 function addToOrder(product, grind, size, unitPrice, quantity) {
   quantity = quantity || 1;
   const pagePercent = discountFor(pageKey());
@@ -385,6 +455,7 @@ function addToOrder(product, grind, size, unitPrice, quantity) {
   });
   saveOrder();
   updateOrder();
+  bumpCart();
   showToast(quantity + " × " + product + " " + T("addedToCart"));
 }
 
@@ -776,6 +847,7 @@ injectFavicon();
 injectSaleBar();
 initCardSizes();
 initCatalogueFilter();
+initHomeMotion();
 applySale();
 injectWhatsappFloat();
 injectSideMenu();
