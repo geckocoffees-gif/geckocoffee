@@ -3448,3 +3448,6 @@ footer {
 .catalogue-block[hidden] { display: none; }
 
 .catalogue-page { padding-bottom: 100px; }
+
+.grind-methods { margin-top: 18px; }
+.grind-methods[hidden] { display: none; }
