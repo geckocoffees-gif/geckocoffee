@@ -3363,7 +3363,7 @@ footer {
   .rh-featured-grid .pc-award { display: none; }
   .rh-featured-grid .pc-body { padding-top: 12px; }
   .rh-featured-grid .pc-body h3 { font-size: 1.2rem; text-align: center; }
-  .rh-featured-grid .pc-sca { top: 6px; right: 6px; padding: 3px 7px; font-size: 0.6rem; }
+  .rh-featured-grid .pc-sca { display: none; }
   .rh-featured-grid .sale-badge { top: auto; bottom: 6px; left: 6px; padding: 3px 7px; font-size: 0.62rem; }
 }
 
