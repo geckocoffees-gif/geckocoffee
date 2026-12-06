@@ -76,7 +76,13 @@ Update this table when a price changes.
 
 `SALE` at the top of the sale section in `script.js` sets the name, percent, start and end (Paraguay time, UTC−3). While it is active, the script shows the old price crossed out with the new one on cards and product pages, adds a "−20%" badge, puts a bar on the home page, and tags cart items. The HTML always keeps the **full** price; the discount is worked out on page load, so a sale needs no revert. To run another sale, edit `SALE`.
 
-Black Friday 2026: 20% off, 19–30 November.
+Black Friday 2026: 20% off, 19–30 November (ended).
+
+**Single-coffee discounts:** `PRODUCT_DISCOUNTS` in `script.js` (key = file name without `producto-`/`.html`). Tropical has a permanent 10% (since Dec 2026): "−10%" badge on cards, crossed-out price on cards and product page, tag in the cart. The HTML keeps the full price. Remove the line to end it. If a store-wide sale is also active, the bigger percent wins.
+
+## Motion
+
+Home motion is decoration only and respects reduced-motion: CSS hero zoom, fade-up and scroll reveals; `initHomeMotion()` in `script.js` (count-up numbers in the origin facts, gold lines in "Cómo pedir"); `bumpCart()` bounces the cart button when something is added. On phones the 3 featured coffees stay in one row (label and name only).
 
 ## Design
 
