@@ -179,54 +179,74 @@ function isSaleActive() {
   return now >= SALE.start && now < SALE.end;
 }
 
-function salePrice(fullPrice) {
-  return Math.round(fullPrice * (100 - SALE.percent) / 100 / 1000) * 1000;
+// Permanent discounts for single coffees (key = file name without "producto-" and ".html").
+// The HTML keeps the full price; remove a line here to end the discount.
+const PRODUCT_DISCOUNTS = {
+  tropical: 10
+};
+
+// Percent off for one coffee right now: the biggest of the store-wide sale and its own discount
+function discountFor(key) {
+  const storeWide = isSaleActive() ? SALE.percent : 0;
+  return Math.max(storeWide, PRODUCT_DISCOUNTS[key] || 0);
+}
+
+function cardKey(card) {
+  const link = card.querySelector("a[href*='producto-']");
+  const match = link && link.getAttribute("href").match(/producto-([a-z]+)\.html/);
+  return match ? match[1] : "";
+}
+
+function pageKey() {
+  const match = window.location.pathname.match(/producto-([a-z]+)(\.html)?$/);
+  return match ? match[1] : "";
+}
+
+function salePrice(fullPrice, percent) {
+  return Math.round(fullPrice * (100 - (percent == null ? SALE.percent : percent)) / 100 / 1000) * 1000;
+}
+
+function discountLabel(percent) {
+  return percent === SALE.percent && isSaleActive() ? saleLabel() : "−" + percent + "%";
 }
 
 function saleLabel() {
   return SALE.name + " −" + SALE.percent + "%";
 }
 
-function priceHtml(fullPrice) {
+function priceHtml(fullPrice, percent) {
   return (
     '<s class="price-old">' + formatGs(fullPrice) + '</s>' +
-    '<span class="price-new">' + formatGs(salePrice(fullPrice)) + '</span>'
+    '<span class="price-new">' + formatGs(salePrice(fullPrice, percent)) + '</span>'
   );
 }
 
 function applySale() {
-  if (!isSaleActive()) return;
-
-  // Catalogue cards
+  // Catalogue and home cards: badge on the image (prices are drawn by renderCardPrice)
   document.querySelectorAll(".coffee-card").forEach(function (card) {
-    const priceEl = card.querySelector(".coffee-price");
-    if (!priceEl || priceEl.dataset.saleApplied) return;
-    if (card.dataset.price250) {
-      // New-style cards (size menu): the price itself is drawn by renderCardPrice()
-      const cardImage = card.querySelector(".coffee-image");
-      if (cardImage && !cardImage.querySelector(".sale-badge")) {
-        const cardBadge = document.createElement("span");
-        cardBadge.className = "sale-badge";
-        cardBadge.textContent = "−" + SALE.percent + "%";
-        cardImage.appendChild(cardBadge);
-      }
-      return;
-    }
-    const fullPrice = Number(priceEl.textContent.replace(/\D/g, ""));
-    if (!fullPrice) return;
-    priceEl.dataset.saleApplied = "1";
-    priceEl.innerHTML = priceHtml(fullPrice);
-
+    const percent = discountFor(cardKey(card));
     const image = card.querySelector(".coffee-image");
-    if (image && !image.querySelector(".sale-badge")) {
-      const badge = document.createElement("span");
-      badge.className = "sale-badge";
-      badge.textContent = "−" + SALE.percent + "%";
-      image.appendChild(badge);
+    if (!percent || !image || image.querySelector(".sale-badge")) return;
+    if (!card.dataset.price250) {
+      // Old-style card: draw the price here
+      const priceEl = card.querySelector(".coffee-price");
+      if (priceEl && !priceEl.dataset.saleApplied) {
+        const fullPrice = Number(priceEl.textContent.replace(/\D/g, ""));
+        if (fullPrice) {
+          priceEl.dataset.saleApplied = "1";
+          priceEl.innerHTML = priceHtml(fullPrice, percent);
+        }
+      }
     }
+    const badge = document.createElement("span");
+    badge.className = "sale-badge";
+    badge.textContent = "−" + percent + "%";
+    image.appendChild(badge);
   });
 
   // Product page: size buttons, shown price and the page's own selectSize()
+  const pagePercent = discountFor(pageKey());
+  if (!pagePercent) return;
   const sizeButtons = document.querySelectorAll(".selection-option[data-price]");
   const shownPrice = document.getElementById("selected-price");
   if (!sizeButtons.length || !shownPrice || typeof window.selectSize !== "function") return;
@@ -234,15 +254,15 @@ function applySale() {
   sizeButtons.forEach(function (btn) {
     if (btn.dataset.fullPrice) return;
     btn.dataset.fullPrice = btn.dataset.price;
-    btn.dataset.price = String(salePrice(Number(btn.dataset.price)));
+    btn.dataset.price = String(salePrice(Number(btn.dataset.price), pagePercent));
   });
 
   function showSalePrice() {
     const active = document.querySelector(".selection-option.active[data-full-price]");
     if (!active) return;
     shownPrice.innerHTML =
-      priceHtml(Number(active.dataset.fullPrice)) +
-      '<span class="sale-tag">' + saleLabel() + '</span>';
+      priceHtml(Number(active.dataset.fullPrice), pagePercent) +
+      '<span class="sale-tag">' + discountLabel(pagePercent) + '</span>';
   }
 
   const pageSelectSize = window.selectSize;
@@ -266,13 +286,14 @@ function renderCardPrice(card) {
   const size = card.dataset.size === "1k" ? "1k" : "250";
   const full = Number(size === "1k" ? card.dataset.price1k : card.dataset.price250);
   const priceEl = card.querySelector(".coffee-price");
-  if (priceEl) priceEl.innerHTML = isSaleActive() ? priceHtml(full) : formatGs(full);
+  const percent = discountFor(cardKey(card));
+  if (priceEl) priceEl.innerHTML = percent ? priceHtml(full, percent) : formatGs(full);
   const label = card.querySelector(".pc-size-label");
   if (label) label.textContent = size === "1k" ? "1 kg" : "250 g";
   card.querySelectorAll(".pc-size-option").forEach(function (option) {
     const optionSize = option.dataset.size === "1k" ? "1k" : "250";
     const optionFull = Number(optionSize === "1k" ? card.dataset.price1k : card.dataset.price250);
-    option.querySelector(".pc-size-price").textContent = formatGs(isSaleActive() ? salePrice(optionFull) : optionFull);
+    option.querySelector(".pc-size-price").textContent = formatGs(percent ? salePrice(optionFull, percent) : optionFull);
     option.setAttribute("aria-selected", optionSize === size ? "true" : "false");
   });
 }
@@ -352,14 +373,15 @@ function injectSaleBar() {
 
 function addToOrder(product, grind, size, unitPrice, quantity) {
   quantity = quantity || 1;
-  const onSale = isSaleActive() && document.querySelector(".selection-option[data-full-price]") !== null;
+  const pagePercent = discountFor(pageKey());
+  const onSale = pagePercent && document.querySelector(".selection-option[data-full-price]") !== null;
   order.push({
     product: product,
     grind: grind,
     size: size,
     unitPrice: unitPrice,
     quantity: quantity,
-    sale: onSale ? saleLabel() : null
+    sale: onSale ? discountLabel(pagePercent) : null
   });
   saveOrder();
   updateOrder();

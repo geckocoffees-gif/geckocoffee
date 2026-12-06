@@ -3014,23 +3014,6 @@ footer {
 
 .rh-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 
-.rh-scroll-cue {
-  position: absolute;
-  left: 50%;
-  bottom: 28px;
-  width: 1px;
-  height: 54px;
-  background: rgba(251, 249, 245, 0.25);
-  overflow: hidden;
-}
-
-.rh-scroll-cue span {
-  display: block;
-  width: 1px;
-  height: 100%;
-  background: #f1dcb4;
-}
-
 /* Benefits bar */
 .rh-bar {
   background: #f5f1e8;
@@ -3163,8 +3146,8 @@ footer {
 
 .pc .coffee-image {
   position: relative;
-  background: #f5eada;
-  border-radius: 6px;
+  background: transparent;
+  border-radius: 3.1%; /* same as the rounded corners baked into the label images */
   box-shadow: none;
 }
 
@@ -3372,12 +3355,21 @@ footer {
   .catalogue-help { margin: 40px 24px 0; padding: 36px 28px; }
   .catalogue-page { padding-bottom: 72px; }
   .catalogue-block .coffee-grid { grid-template-columns: 1fr; }
+
+  /* Home: the 3 featured coffees stay in one row, compact */
+  .rh-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .rh-featured-grid .coffee-type,
+  .rh-featured-grid .tasting-notes,
+  .rh-featured-grid .pc-award { display: none; }
+  .rh-featured-grid .pc-body { padding-top: 12px; }
+  .rh-featured-grid .pc-body h3 { font-size: 1.2rem; text-align: center; }
+  .rh-featured-grid .pc-sca { top: 6px; right: 6px; padding: 3px 7px; font-size: 0.6rem; }
+  .rh-featured-grid .sale-badge { top: auto; bottom: 6px; left: 6px; padding: 3px 7px; font-size: 0.62rem; }
 }
 
 /* Motion */
 @keyframes rhZoom { from { transform: scale(1); } to { transform: scale(1.09); } }
 @keyframes rhUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@keyframes rhCue { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
 @keyframes rhIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @keyframes rhScale { from { transform: scale(1.15); } to { transform: scale(1); } }
 
@@ -3387,7 +3379,6 @@ footer {
 .rh-d2 { animation-delay: 0.35s; }
 .rh-d3 { animation-delay: 0.55s; }
 .rh-d4 { animation-delay: 0.75s; }
-.rh-scroll-cue span { animation: rhCue 2.2s ease-in-out infinite; }
 
 .rh-featured-grid .pc,
 .rh-card-lift { transition: transform 0.35s ease; }
@@ -3399,7 +3390,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rh-zoom, .rh-up, .rh-scroll-cue span, .rh-reveal, .rh-parallax { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .rh-zoom, .rh-up, .rh-reveal, .rh-parallax { animation: none !important; opacity: 1 !important; transform: none !important; }
   .rh-featured-grid .pc:hover { transform: none; }
   .pc:hover .coffee-image img { transform: none; }
 }
